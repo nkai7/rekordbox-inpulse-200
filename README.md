@@ -4,7 +4,7 @@
 
 I built this bridge to keep using my Hercules DJControl Inpulse 200 with rekordbox 7 on macOS. You can nudge a track with the edge of a wheel, scratch with the top and preview the next track in headphones while the main mix plays through the Mac.
 
-[Controller guide](docs/controls.md) · [Engineering notes](docs/engineering.md) · [Source](https://github.com/nkai7/rekordbox-inpulse-200) · [Report an issue](https://github.com/nkai7/rekordbox-inpulse-200/issues)
+[Controller guide](docs/controls.md) · [Engineering notes](docs/engineering.md) · [Report an issue](https://github.com/nkai7/rekordbox-inpulse-200/issues)
 
 ## Why the track kept moving
 
@@ -46,4 +46,6 @@ See the [control map](docs/controls.md#buttons-and-mixer), [headphone setup](doc
 
 The offline suite drives both wheels at 2,000 ticks per second each and checks distance, direction, release, loop state and channel isolation. It also tests mapping upgrades and audio routing. On a Mac with DJUCED and rekordbox installed, additional checks compare the mapping against their MIDI tables.
 
-[Implementation and references](docs/engineering.md)
+If you edit the MIDI mapping, run `python3 -B Helper/mapping.py` to regenerate the CSV before testing.
+
+For controller issues, include your hardware revision, macOS and rekordbox versions, the deck, playback and Vinyl states, and steps to reproduce the problem.
