@@ -32,6 +32,51 @@ static void testNudges(void) {
     puts("PASS: both rims, Vinyl-off tops, both directions, capped bend, no scratch or transport.");
 }
 
+// Replay the 108-tick gesture used for the release measurements.
+// Exercise both decks without opening a MIDI port or playing audio.
+static void testReleaseGesture(void) {
+    for (int deck = 0; deck < 2; ++deck) {
+        for (int direction = -1; direction <= 1; direction += 2) {
+            memset(decks, 0, sizeof decks);
+            packetCount = 0;
+            decks[deck].vinyl = 1;
+            const UInt32 channel = (UInt32)deck << 16;
+            const UInt32 touchNote = 0x20910800 + channel;
+            const UInt32 turn = (0x20b10a00 + channel) | (direction > 0 ? 1 : 127);
+            uint64_t now = 1000000000ULL;
+            receive(touchNote | 127);
+            stepAt(now);
+            for (int tick = 0; tick < 108; ++tick) {
+                receive(turn);
+                now += 1100000;
+                stepAt(now);
+            }
+            receive(touchNote);
+            stepAt(now);
+
+            // First and last packets bracket the entire motion. A neutral
+            // report must directly precede release, even between deadlines.
+            int count = packetCount;
+            assert(count >= 4 && count <= 34);
+            assert(!memcmp(packets[0], (Byte[]){0x90 + deck, 0x36, 127}, 3));
+            assert(!memcmp(packets[count-1], (Byte[]){0x90 + deck, 0x36, 0}, 3));
+            assert(packets[count-2][2] == 64);
+            int distance = 0;
+            for (int i = 1; i < count-1; ++i) {
+                assert(packets[i][0] == 0xb0 + deck && packets[i][1] == 0x22);
+                distance += (int)packets[i][2] - 64;
+            }
+            assert(distance == direction * 189); // 108 * 7/4
+            stepAt(now + REPORT_NS);
+            stepAt(now + 1000000000ULL);
+            assert(packetCount == count && !decks[deck].touching);
+        }
+    }
+    memset(decks, 0, sizeof decks);
+    packetCount = 0;
+    puts("PASS: measured gesture on both decks, full travel and no delayed scratch reports.");
+}
+
 static void testPacing(void) {
     // Feed both wheels at 2000 ticks/second, including a mid-frame lift.
     // The older helper would have sent ~1600 reports for this 400ms test.
@@ -93,6 +138,7 @@ static void testPacing(void) {
 static int runTests(void) {
     testing=1;
     testNudges();
+    testReleaseGesture();
     testPacing();
     // The original controller sends 0A/01 and 0A/7F under a touched top.
     receive(0x2091037f); receive(0x20910300);

@@ -37,7 +37,9 @@ I used a paused track, Vinyl enabled and a test gesture of 108 controller ticks 
 
 Each cell contains one observed trial. The indicator updates in discrete steps. Its reporting interval, system load and the position of the track affect the reading. The measurement excludes speaker output and headphone latency. A playing deck resumes normal playback on release, so the same stopping criterion would be misleading there.
 
-The offline stress test in [platter.h](../Helper/tests/platter.h) checks a separate property. It feeds 800 ticks per deck in 400 ms and asserts that no scratch messages remain after release. It runs without hardware and does not measure rekordbox itself.
+To replay this gesture offline, run `make -C Helper test` from the project root. The [release test](../Helper/tests/platter.h) feeds 108 ticks at 1.1 ms intervals in both directions on each deck. It checks that all 189 signed steps arrive before release and that no further motion follows.
+
+The offline stress test checks a separate property. It feeds 800 ticks per deck in 400 ms and asserts that no scratch messages remain after release. It runs without hardware and does not measure rekordbox itself.
 
 ## Audio routing
 
