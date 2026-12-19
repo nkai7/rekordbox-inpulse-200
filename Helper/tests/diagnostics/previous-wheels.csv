@@ -1,0 +1,6 @@
+@file,1,Inpulse Wheels
+#name,function,type,input,deck1,deck2,deck3,deck4,output,deck1,deck2,deck3,deck4,option,comment
+PitchBendDown,,Button,,9030,9130,,,,,,,,,
+PitchBendUp,,Button,,9031,9131,,,,,,,,,
+SearchRev,,Button,,9032,9132,,,,,,,,,
+SearchFwd,,Button,,9033,9133,,,,,,,,,

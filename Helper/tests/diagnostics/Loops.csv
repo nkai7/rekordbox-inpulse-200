@@ -1,0 +1,9 @@
+@file,1,Inpulse Loops
+#name,function,type,input,deck1,deck2,deck3,deck4,output,deck1,deck2,deck3,deck4,option,comment
+LoopIn,,Button,,9010,9110,,,,9010,9110,,,Fast,
+LoopOut,,Button,,9011,9111,,,,9011,9111,,,Fast,
+4BeatLoopLongPress,,Button,,9014,9114,,,,9014,9114,,,Fast,
+ReloopExit,,Button,,904D,914D,,,,904D,914D,,,Fast,
+AutoLoop,,Button,,9022,9122,,,,9022,9122,,,Fast,
+PlayingState,,Indicator,,,,,,,906E,916E,,,RO,
+GetLoopActive,,Indicator,,,,,,,9066,9166,,,RO,

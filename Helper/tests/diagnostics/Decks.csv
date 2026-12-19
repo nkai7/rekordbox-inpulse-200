@@ -1,0 +1,5 @@
+@file,1,Inpulse Decks
+#name,function,type,input,deck1,deck2,deck3,deck4,output,deck1,deck2,deck3,deck4,option,comment
+PlayPause,,Button,,9045,9145,,,,9045,9145,,,Fast;Priority=50,
+Quantize,,Button,,9046,9146,,,,9046,9146,,,,
+PlayingState,,Indicator,,,,,,,906E,916E,,,RO,

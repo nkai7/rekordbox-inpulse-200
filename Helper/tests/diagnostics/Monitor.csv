@@ -1,0 +1,7 @@
+@file,1,Inpulse Monitor
+#name,function,type,input,deck1,deck2,deck3,deck4,output,deck1,deck2,deck3,deck4,option,comment
+HeadphoneCue,,Button,,9054,9154,,,,9054,9154,,,,
+MasterCue,,Button,9663,,,,,9663,,,,,,
+HeadphonesMix,,KnobSlider,B60C,,,,,B60C,,,,,,
+HeadphonesVolume,,KnobSlider,B60D,,,,,B60D,,,,,,
+PlayingState,,Indicator,,,,,,,906E,916E,,,RO,
