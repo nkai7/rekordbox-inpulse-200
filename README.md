@@ -1,5 +1,7 @@
 # Hercules DJControl Inpulse 200 with rekordbox 7
 
+[GitHub repository](https://github.com/nkai7/rekordbox-inpulse-200) · [Report an issue](https://github.com/nkai7/rekordbox-inpulse-200/issues) · [Build from source](#build-from-source)
+
 A MIDI mapping and a small Mac helper for the original **DJControl Inpulse 200**. The helper translates wheel movements, Vinyl and Loop Out. The other controls go straight to rekordbox.
 
 Tested on an Apple silicon Mac with the original controller. The latest change strengthens beat nudges. The MK2, Windows and other Mac setups are untested. This is an independent project. You need rekordbox MIDI access through your own account or eligible hardware.
@@ -84,6 +86,16 @@ make -C Helper test
 ```
 
 The tests run offline. They check mappings, startup, routing, loops, nudge limits, scratch timing and release behavior. Some reference checks use locally installed DJUCED and rekordbox files and skip if those are unavailable. No music or account data is needed.
+
+## Maintaining the project
+
+The public repository is [nkai7/rekordbox-inpulse-200](https://github.com/nkai7/rekordbox-inpulse-200). The default branch is `main`. Work in a Git checkout so changes can be reviewed and published. A downloaded ZIP is a snapshot.
+
+1. Check `git remote -v` and `git status -sb` before editing. Preserve unrelated local changes.
+2. Update the controls guide when behavior changes. If you edit `Helper/mapping.py`, regenerate the CSV with `python3 -B Helper/mapping.py`.
+3. Run the build and tests above. For changes to wheel response or audio, record which checks you performed on hardware.
+4. Stage the intended source and documentation files by name and check `git diff --cached`. Keep music, settings, logs, backups and compiled programs local.
+5. Maintainers can publish reviewed commits with `git push origin main` and check the result on GitHub. Contributors can open a pull request from a fork.
 
 ## Restore or remove
 
