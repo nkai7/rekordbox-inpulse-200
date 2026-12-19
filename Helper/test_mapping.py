@@ -173,6 +173,7 @@ class Profiles(unittest.TestCase):
             self.assertFalse(start.midi_ready(proc.Popen.return_value.__enter__.return_value, helper))
 
     @patch.object(start, "cue_enabled", return_value=False)
+    @patch.object(start, "REKORDBOX", HERE)  # Directory representing the app on a clean build host.
     def test_startup_order(self, _cue):
         # Test startup on a private file while the live helper owns its own lock.
         with tempfile.TemporaryDirectory() as tmp, patch.object(start, "HERE", Path(tmp)), \

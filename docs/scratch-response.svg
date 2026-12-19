@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="title desc">
+  <title id="title">Time until the last position change after release</title>
+  <desc id="desc">On deck 1, forward response changed from 219.2 to 20.9 ms and backward response from 220.7 to 36.0 ms.</desc>
+  <rect width="960" height="320" rx="15" fill="#101923"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f4f7fa">
+    <text x="32" y="43" font-weight="bold" font-size="23">Wheel release to final position update</text>
+    <g font-size="16" fill="#bdcddd">
+      <text x="32" y="72">Deck 1 · paused track · milliseconds</text>
+      <rect x="594" y="29" width="13" height="13" rx="3" fill="#92a9c4"/>
+      <text x="616" y="42">Individual ticks</text>
+      <rect x="764" y="29" width="13" height="13" rx="3" fill="#4de4c5"/>
+      <text x="786" y="42">Paced reports</text>
+    </g>
+    <path stroke="#2b3b4d" d="M174 94v174 M324 94v174 M474 94v174 M624 94v174 M774 94v174 M924 94v174"/>
+    <g font-size="15" fill="#a5b7c9" text-anchor="middle">
+      <text x="174" y="292">0</text><text x="324" y="292">50</text><text x="474" y="292">100</text>
+      <text x="624" y="292">150</text><text x="774" y="292">200</text><text x="924" y="292">250</text>
+    </g>
+    <g font-size="19" font-weight="bold">
+      <text x="32" y="143">Forward</text>
+      <text x="32" y="235">Backward</text>
+    </g>
+    <g fill="#92a9c4">
+      <rect x="174" y="111" width="657.6" height="20" rx="4"/>
+      <rect x="174" y="203" width="662.1" height="20" rx="4"/>
+    </g>
+    <g fill="#4de4c5">
+      <rect x="174" y="142" width="62.7" height="20" rx="4"/>
+      <rect x="174" y="234" width="108" height="20" rx="4"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="844" y="127">219.2</text><text x="848" y="219">220.7</text>
+      <text x="249" y="158" fill="#4de4c5">20.9</text><text x="294" y="250" fill="#4de4c5">36.0</text>
+    </g>
+  </g>
+</svg>
